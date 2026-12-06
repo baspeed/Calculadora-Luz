@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Factura Plenitude - Fácil Plus 36 Meses</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23008051'/%3E%3Cstop offset='100%25' stop-color='%23FFDC00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='44' cy='20' r='8' fill='%23FFF'/%3E%3Cpath d='M18 44c0-10 8-16 18-16h8c-2 10-9 16-20 16h-6z' fill='%23FFF' opacity='0.9'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --primary: #008051;
+      --primary-hover: #006640;
+      --accent: #FFDC00;
+      --bg: #f3f7f5;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      background: var(--card);
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0, 128, 81, 0.1);
+      border-top: 5px solid var(--primary);
+    }
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #eef2f0;
+    }
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+    .brand-subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-group { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 128, 81, 0.12);
+    }
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0 18px 0;
+      font-size: 0.9rem;
+    }
+    details {
+      margin-bottom: 18px;
+      background: #f9fafb;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    details .grid { margin-top: 12px; }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #008051 0%, #009e62 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button:hover { opacity: 0.92; }
+    .resultado {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 2px dashed #e5e7eb;
+    }
+    .fila {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    .fila.subtotal {
+      border-top: 1px solid #e5e7eb;
+      padding-top: 8px;
+      font-weight: 600;
+    }
+    .fila.total {
+      margin-top: 12px;
+      padding: 14px;
+      background: linear-gradient(90deg, rgba(0,128,81,0.1) 0%, rgba(255,220,0,0.2) 100%);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="brand-header">
+    <svg class="brand-logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Icono Plenitude">
+      <defs>
+        <linearGradient id="plenitudeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#008051"/>
+          <stop offset="65%" stop-color="#43b02a"/>
+          <stop offset="100%" stop-color="#FFDC00"/>
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="16" fill="url(#plenitudeGrad)"/>
+      <circle cx="45" cy="19" r="7.5" fill="#ffffff"/>
+      <path d="M16 45 C16 32, 26 26, 39 26 L46 26 C44 37, 35 45, 22 45 Z" fill="#ffffff" opacity="0.92"/>
+    </svg>
+    <div class="brand-title">
+      <span class="brand-name">plenitude</span>
+      <span class="brand-subtitle">Calculadora · Tarifa Fácil Plus 36 Meses Luz</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="form-group">
+      <label for="potenciaP1">Potencia Punta P1 (kW)</label>
+      <input type="number" id="potenciaP1" step="0.01" value="3.30">
+    </div>
+    <div class="form-group">
+      <label for="potenciaP2">Potencia Valle P2 (kW)</label>
+      <input type="number" id="potenciaP2" step="0.01" value="3.30">
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="form-group">
+      <label for="consumo">Consumo total (kWh)</label>
+      <input type="number" id="consumo" step="1" value="270">
+    </div>
+    <div class="form-group">
+      <label for="dias">Días facturados</label>
+      <input type="number" id="dias" step="1" value="30">
+    </div>
+  </div>
+
+  <div class="checkbox-group">
+    <input type="checkbox" id="alquiler" checked>
+    <label for="alquiler" style="margin:0; font-weight:400;">Incluir alquiler de contador (~0,80 €/mes)</label>
+  </div>
+
+  <details>
+    <summary>⚙️ Ajustar precios de tarifa e impuestos</summary>
+    <div class="grid">
+      <div class="form-group">
+        <label for="precioEnergia">Energía (€/kWh)</label>
+        <input type="number" id="precioEnergia" step="0.000001" value="0.089992">
+      </div>
+      <div class="form-group">
+        <label for="precioPotencia">Potencia (€/kW/día)</label>
+        <input type="number" id="precioPotencia" step="0.000001" value="0.112498">
+      </div>
+      <div class="form-group">
+        <label for="bonoSocial">Bono social (€/día)</label>
+        <input type="number" id="bonoSocial" step="0.000001" value="0.006282">
+      </div>
+      <div class="form-group">
+        <label for="iva">IVA (%)</label>
+        <input type="number" id="iva" step="1" value="21">
+      </div>
+    </div>
+  </details>
+
+  <button onclick="calcular()">Calcular Factura</button>
+
+  <div class="resultado" id="resultado">
+    <div class="fila"><span>Término de potencia:</span><span id="resPotencia">0,00 €</span></div>
+    <div class="fila"><span>Término de energía:</span><span id="resEnergia">0,00 €</span></div>
+    <div class="fila"><span>Financiación bono social:</span><span id="resBono">0,00 €</span></div>
+    <div class="fila"><span>Impuesto eléctrico (5,11 %):</span><span id="resIEE">0,00 €</span></div>
+    <div class="fila"><span>Alquiler de contador:</span><span id="resAlquiler">0,00 €</span></div>
+    <div class="fila subtotal"><span>Base imponible:</span><span id="resBase">0,00 €</span></div>
+    <div class="fila"><span id="lblIva">IVA (21 %):</span><span id="resIva">0,00 €</span></div>
+    <div class="fila total"><span>TOTAL ESTIMADO:</span><span id="resTotal">0,00 €</span></div>
+  </div>
+</div>
+
+<script>
+  function redondear(num) {
+    return Math.round((num + Number.EPSILON) * 100) / 100;
+  }
+
+  function formatearEuro(num) {
+    return num.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  }
+
+  function calcular() {
+    const p1 = parseFloat(document.getElementById('potenciaP1').value) || 0;
+    const p2 = parseFloat(document.getElementById('potenciaP2').value) || 0;
+    const consumo = parseFloat(document.getElementById('consumo').value) || 0;
+    const dias = parseInt(document.getElementById('dias').value) || 0;
+    const incluirAlquiler = document.getElementById('alquiler').checked;
+
+    const precioEnergia = parseFloat(document.getElementById('precioEnergia').value) || 0;
+    const precioPotencia = parseFloat(document.getElementById('precioPotencia').value) || 0;
+    const bonoSocialDia = parseFloat(document.getElementById('bonoSocial').value) || 0;
+    const porcentajeIva = (parseFloat(document.getElementById('iva').value) || 0) / 100;
+
+    const potenciaMedia = (p1 + p2) / 2;
+    const impPotencia = redondear(potenciaMedia * dias * precioPotencia);
+    const impEnergia = redondear(consumo * precioEnergia);
+    const impBono = redondear(dias * bonoSocialDia);
+
+    const impIEE = redondear((impPotencia + impEnergia + impBono) * 0.0511269632);
+    const impAlquiler = incluirAlquiler ? redondear(dias * 0.0266) : 0;
+
+    const baseImponible = redondear(impPotencia + impEnergia + impBono + impIEE + impAlquiler);
+    const impIva = redondear(baseImponible * porcentajeIva);
+    const total = redondear(baseImponible + impIva);
+
+    document.getElementById('resPotencia').textContent = formatearEuro(impPotencia);
+    document.getElementById('resEnergia').textContent = formatearEuro(impEnergia);
+    document.getElementById('resBono').textContent = formatearEuro(impBono);
+    document.getElementById('resIEE').textContent = formatearEuro(impIEE);
+    document.getElementById('resAlquiler').textContent = formatearEuro(impAlquiler);
+    document.getElementById('resBase').textContent = formatearEuro(baseImponible);
+    document.getElementById('lblIva').textContent = `IVA (${(porcentajeIva * 100).toFixed(0)} %):`;
+    document.getElementById('resIva').textContent = formatearEuro(impIva);
+    document.getElementById('resTotal').textContent = formatearEuro(total);
+  }
+
+  document.querySelectorAll('input').forEach(input => {
+    input.addEventListener('input', calcular);
+  });
+  calcular();
+</script>
+
+</body>
+</html>
